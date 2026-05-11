@@ -1,0 +1,16 @@
+ADD THIS INSIDE captureFace()
+
+BEFORE uploading image.
+
+-----------------------------------
+
+if (!livenessPassed) {
+
+  setError(
+    'Liveness verification failed'
+  );
+
+  setIsCapturing(false);
+
+  return;
+}

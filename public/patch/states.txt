@@ -1,0 +1,8 @@
+const [blinkDetected, setBlinkDetected] = useState(false);
+const [headMovementDetected, setHeadMovementDetected] = useState(false);
+const [livenessPassed, setLivenessPassed] = useState(false);
+const [challengeText, setChallengeText] = useState('Blink your eyes');
+
+const blinkFramesRef = useRef(0);
+const motionHistoryRef = useRef<number[]>([]);
+const frameHashesRef = useRef<string[]>([]);
