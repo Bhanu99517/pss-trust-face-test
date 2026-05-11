@@ -247,11 +247,7 @@ export default function FaceRegistration({
 
     return () => clearInterval(intervalId);
 
-  }, [
-    isModelsLoaded,
-    blinkDetected,
-    headMovementDetected
-  ]);
+  }, [isModelsLoaded]);
 
   const captureFace = async () => {
     if (!videoRef.current || !isModelsLoaded || !faceapiRef.current) return;
@@ -277,13 +273,22 @@ export default function FaceRegistration({
     try {
       const faceapi = faceapiRef.current;
       const detections = await faceapi
-        .detectSingleFace(videoRef.current)
+        .detectSingleFace(
+          videoRef.current,
+          new faceapiRef.current.SsdMobilenetv1Options({
+            minConfidence: 0.7
+          })
+        )
         .withFaceLandmarks()
         .withFaceDescriptor();
 
       if (!detections) {
-        setError('No face detected. Please look directly at the camera.');
-        setIsCapturing(false);
+        setFaceDetected(false);
+        setLivenessPassed(false);
+
+        setBlinkDetected(false);
+        setHeadMovementDetected(false);
+
         return;
       }
 
